@@ -438,7 +438,7 @@ async function cambioDeAportacion(evento) {
   <p style="font-size:17px;line-height:1.6">${cliente.name ? `Hola, ${cliente.name}` : 'Hola'}:</p>
   ${asciende
     ? `<p style="font-size:17px;line-height:1.6">Acabas de subir tu aportación a <strong>${importe} al mes</strong>, y con eso pasas a ser <strong>Poeta Guerrero</strong>.</p>
-  <p style="font-size:17px;line-height:1.6">Tu carnet ya lo dice: no tienes que hacer nada, y con él tienes el 10 % de descuento en los restaurantes del Grupo Pulcinella y la consulta jurídica al 50 % a partir de seis meses.</p>`
+  <p style="font-size:17px;line-height:1.6">Tu carnet ya lo dice: no tienes que hacer nada. Y como Poeta Guerrero tienes además la consulta jurídica al 50 % a partir de seis meses.</p>`
     : `<p style="font-size:17px;line-height:1.6">Acabas de subir tu aportación a <strong>${importe} al mes</strong>. Gracias.</p>
   <p style="font-size:17px;line-height:1.6">No es un trámite: ese aumento es tiempo de abogado para alguien que no puede pagarlo.</p>`}
   <p style="text-align:center;margin:28px 0">
