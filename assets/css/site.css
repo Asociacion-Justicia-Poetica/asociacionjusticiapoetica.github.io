@@ -670,6 +670,7 @@ p.bizum-codigo {
 .site-footer a { color: var(--deep-soft); text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer img { height: 42px; width: auto; margin-bottom: 1.25rem; }
+.site-footer .footer-social { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.1rem; }
 .footer-legal {
   margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--deep-line);
   display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between;
