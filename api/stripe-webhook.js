@@ -5,10 +5,12 @@
  *
  *  - `customer.subscription.created`: alguien se hace Poeta recurrente.
  *    Carnet sin fecha de caducidad, vigente mientras siga aportando.
- *  - `checkout.session.completed` en modo pago: alguien hace un donativo
- *    puntual. Se le da carnet de Poeta Guerrero por el tiempo equivalente,
- *    a razón de 10 € por mes. Cien euros son diez meses. Es el criterio que
- *    la Asociación ya venía aplicando a mano.
+ *  - `checkout.session.completed` y `checkout.session.async_payment_succeeded`
+ *    en modo pago: alguien hace un donativo puntual. Se le da carnet de Poeta
+ *    Guerrero por el tiempo equivalente, a razón de 10 € por mes. Cien euros
+ *    son diez meses. Es el criterio que la Asociación ya venía aplicando a
+ *    mano. Son dos eventos porque con domiciliación la sesión se completa
+ *    antes de que el dinero llegue, y solo el segundo avisa del cobro.
  *
  * Dos cautelas importantes:
  *
@@ -539,7 +541,19 @@ export default async function handler(req, res) {
     if (evento.type === 'customer.subscription.created') {
       return res.status(200).json(await altaRecurrente(evento));
     }
-    if (evento.type === 'checkout.session.completed') {
+    // Los dos eventos llevan al mismo sitio, y hacen falta los dos. Con tarjeta
+    // la sesión se completa ya pagada y basta el primero. Con domiciliación la
+    // sesión se completa **sin cobrar** —el adeudo tarda días— y el segundo es
+    // el único aviso que dice que el dinero llegó. Sin él, un donativo por SEPA
+    // se quedaba sin carnet y sin que saltara nada, porque el webhook respondía
+    // 200 y Stripe lo daba por bien entregado.
+    //
+    // No hay riesgo de carnet duplicado: `donativoPuntual` descarta la sesión
+    // que ya consta en `ultima_sesion` de la ficha.
+    if (
+      evento.type === 'checkout.session.completed' ||
+      evento.type === 'checkout.session.async_payment_succeeded'
+    ) {
       return res.status(200).json(await donativoPuntual(evento));
     }
     if (evento.type === 'customer.subscription.updated') {
